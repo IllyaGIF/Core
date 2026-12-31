@@ -1,0 +1,88 @@
+#import <Foundation/Foundation.h>
+#import <sys/un.h>
+
+extern NSString *const OGServiceCommandKey;
+extern NSString *const OGServiceArgumentKey;
+extern NSString *const OGServiceIdentifierKey;
+extern NSString *const OGServiceResultKey;
+extern NSString *const OGServiceStatusKey;
+extern NSString *const OGServiceServersChangedKey;
+
+extern NSString *const OGServiceCommandMode;
+extern NSString *const OGServiceCommandPower;
+extern NSString *const OGServiceCommandNote;
+extern NSString *const OGServiceCommandTunnel;
+extern NSString *const OGServiceCommandDismissSystem;
+extern NSString *const OGServiceCommandPreferredMode;
+extern NSString *const OGServiceCommandReconnect;
+extern NSString *const OGServiceCommandSettings;
+extern NSString *const OGServiceCommandLatency;
+extern NSString *const OGServiceCommandCircuits;
+extern NSString *const OGServiceCommandIdentity;
+extern NSString *const OGServiceCommandReport;
+extern NSString *const OGServiceCommandHistory;
+extern NSString *const OGHistoryModeKey;
+extern NSString *const OGHistoryStartKey;
+extern NSString *const OGHistoryDurationKey;
+extern NSString *const OGHistoryIncomingKey;
+extern NSString *const OGHistoryOutgoingKey;
+extern NSString *const OGHistoryReasonKey;
+extern NSString *const OGHistoryErrorKey;
+extern NSString *const OGServiceCommandSpeed;
+
+extern NSString *const OGStatusMode;
+extern NSString *const OGStatusPreferredMode;
+extern NSString *const OGStatusState;
+extern NSString *const OGStatusErrorDomain;
+extern NSString *const OGStatusErrorCode;
+extern NSString *const OGStatusErrorText;
+extern NSString *const OGStatusErrorStage;
+extern NSString *const OGStatusTorProgress;
+extern NSString *const OGStatusTorRoute;
+extern NSString *const OGStatusTorPhase;
+extern NSString *const OGStatusAttempt;
+extern NSString *const OGStatusOffline;
+extern NSString *const OGStatusConnectedAt;
+extern NSString *const OGStatusReportSuggested;
+extern NSString *const OGStatusInterface;
+extern NSString *const OGStatusResolvers;
+extern NSString *const OGStatusTunnelError;
+extern NSString *const OGStatusOtherTunnel;
+extern NSString *const OGStatusManagedBySystem;
+extern NSString *const OGStatusRestricted;
+extern NSString *const OGStatusPublicCount;
+extern NSString *const OGStatusTestedSpeed;
+extern NSString *const OGStatusPublicTime;
+
+extern NSString *const OGServiceCommandConnections;
+extern NSString *const OGServiceCommandUsage;
+extern NSString *const OGServiceCommandClearUsage;
+extern NSString *const OGServiceCommandLeaveSafeStart;
+extern NSString *const OGStatusSafeStart;
+extern NSString *const OGStatusStreamPort;
+extern NSString *const OGStatusNetworkName;
+extern NSString *const OGStatusSharingAddresses;
+extern NSString *const OGStatusSharingError;
+extern NSString *const OGConnectionIdentifierKey;
+extern NSString *const OGConnectionProgramKey;
+extern NSString *const OGConnectionNameKey;
+extern NSString *const OGConnectionAddressKey;
+extern NSString *const OGConnectionPortKey;
+extern NSString *const OGConnectionProtocolKey;
+extern NSString *const OGConnectionRouteKey;
+extern NSString *const OGConnectionIncomingKey;
+extern NSString *const OGConnectionOutgoingKey;
+extern NSString *const OGConnectionAgeKey;
+extern NSString *const OGConnectionQuietKey;
+extern NSString *const OGConnectionClosedKey;
+extern NSString *const OGConnectionRouteTunnel;
+extern NSString *const OGConnectionRouteDirect;
+extern NSString *const OGConnectionRouteBlock;
+extern NSString *const OGConnectionSharedProgram;
+extern NSString *const OGUsageDayKey;
+extern NSString *const OGUsageMonthKey;
+
+NSString *OGServiceSocketPath(void);
+BOOL OGServiceAddress(struct sockaddr_un *address);
+BOOL OGServiceSend(int descriptor, NSDictionary *message);
+NSDictionary *OGServiceReceive(int descriptor);

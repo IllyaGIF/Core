@@ -1,0 +1,11 @@
+#!/bin/sh
+for root in /var/mobile/Applications /var/mobile/Containers/Bundle/Application /var/containers/Bundle/Application; do
+    for app in "$root"/*/OnegramCore.app; do
+        if [ -d "$app" ]; then
+            echo "Удалите старый Core с экрана «Домой» и установите пакет ещё раз. Серверы и настройки сохранятся."
+            echo "Delete the old Core from the Home Screen and install this package again. Servers and settings are kept."
+            exit 1
+        fi
+    done
+done
+exit 0

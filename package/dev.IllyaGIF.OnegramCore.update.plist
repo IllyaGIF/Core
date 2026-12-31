@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>dev.IllyaGIF.OnegramCore.update</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>@PREFIX@/usr/libexec/onegram-core-service</string>
+		<string>--update</string>
+		<string>@PREFIX@/Applications/OnegramCore.app</string>
+	</array>
+	<key>UserName</key>
+	<string>mobile</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>HOME</key>
+		<string>/var/mobile</string>
+		<key>CFFIXED_USER_HOME</key>
+		<string>/var/mobile</string>
+	</dict>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StartInterval</key>
+	<integer>1800</integer>
+	<key>WatchPaths</key>
+	<array>
+		<string>/var/mobile/Library/OnegramCore/update/request</string>
+	</array>
+	<key>JetsamProperties</key>
+	<dict>
+		<key>JetsamPriority</key>
+		<integer>-200</integer>
+		<key>JetsamMemoryLimit</key>
+		<integer>-1</integer>
+	</dict>
+</dict>
+</plist>

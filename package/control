@@ -1,0 +1,10 @@
+Package: dev.illyagif.onegramcore
+Name: Core
+Version: @VERSION@
+Architecture: @ARCHITECTURE@
+Section: Networking
+Depends: firmware (>= @FIRMWARE@)
+Maintainer: IllyaGIF
+Author: IllyaGIF
+Icon: https://illyagif-repo.pages.dev/core.png
+Description: VPN for the whole phone: WARP, VLESS, Tor and blocking bypass.

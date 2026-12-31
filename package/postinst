@@ -1,0 +1,54 @@
+#!/bin/sh
+daemons=@PREFIX@/Library/LaunchDaemons
+rm -f @PREFIX@/Applications/OnegramCore.app/LiveIcon/*
+chown mobile:mobile @PREFIX@/Applications/OnegramCore.app/LiveIcon
+rm -rf /var/mobile/Library/Caches/com.apple.IconsCache/dev.IllyaGIF.OnegramCore*
+folder=/var/mobile/Library/OnegramCore
+[ -L "$folder" ] && rm -f "$folder"
+if [ ! -d "$folder" ]; then
+    mkdir "$folder"
+    chown mobile:mobile "$folder"
+    chmod 700 "$folder"
+fi
+system=$(uname -r)
+refresh_home_screen() {
+    if [ "${system%%.*}" -ge 17 ]; then
+        uicache -p @PREFIX@/Applications/OnegramCore.app
+    else
+        su mobile -c uicache || uicache
+    fi
+}
+start_daemon() {
+    launchctl unload "$daemons/$1.plist" 2>/dev/null
+    launchctl load "$daemons/$1.plist"
+    for attempt in 1 2 3; do
+        launchctl list "$1" >/dev/null 2>&1 && return 0
+        sleep 1
+        launchctl load "$daemons/$1.plist" 2>/dev/null
+    done
+    launchctl list "$1" >/dev/null 2>&1
+}
+report_daemon() {
+    if ! start_daemon "dev.IllyaGIF.OnegramCore.$1"; then
+        echo "Core: служба $1 не запустилась."
+        echo "Core: the $1 service did not start."
+    fi
+}
+report_daemon tunnel
+report_daemon service
+if ! refresh_home_screen; then
+    sleep 1
+    if ! refresh_home_screen; then
+        echo "Core: список приложений не обновился, иконка может появиться после респринга."
+        echo "Core: the app list was not refreshed, the icon may appear after a respring."
+    fi
+fi
+report_daemon update
+if [ -f @PREFIX@/Library/MobileSubstrate/DynamicLibraries/OnegramCoreStatusBar.dylib ] && [ -n "$CYDIA" ]; then
+    set -- $CYDIA
+    echo finish:restart >&"$1"
+elif [ -f @PREFIX@/Library/MobileSubstrate/DynamicLibraries/OnegramCoreStatusBar.dylib ]; then
+    echo "Core: сделайте респринг, чтобы значок режима был виден на рабочем столе."
+    echo "Core: respring to see the mode badge on the Home Screen."
+fi
+exit 0

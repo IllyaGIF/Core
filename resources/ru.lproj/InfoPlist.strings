@@ -1,0 +1,2 @@
+"NSCameraUsageDescription" = "Core читает QR-коды с серверами.";
+"NSPhotoLibraryUsageDescription" = "Core читает QR-код с выбранной фотографии.";

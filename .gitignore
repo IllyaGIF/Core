@@ -1,0 +1,7 @@
+/build/
+*.deb
+*.o
+*.d
+.DS_Store
+.vscode/
+.idea/

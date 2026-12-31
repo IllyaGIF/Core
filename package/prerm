@@ -1,0 +1,21 @@
+#!/bin/sh
+for name in service tunnel; do
+    launchctl unload "@PREFIX@/Library/LaunchDaemons/dev.IllyaGIF.OnegramCore.$name.plist"
+done
+killall -9 OnegramCoreTunnel 2>/dev/null
+rm -f @PREFIX@/Applications/OnegramCore.app/LiveIcon/*
+if [ "$1" = remove ]; then
+    launchctl unload "@PREFIX@/Library/LaunchDaemons/dev.IllyaGIF.OnegramCore.update.plist" 2>/dev/null
+    library=/var/mobile/Library
+    killall -9 OnegramCore 2>/dev/null
+    HOME=/var/mobile CFFIXED_USER_HOME=/var/mobile @PREFIX@/usr/libexec/onegram-core-service --erase || echo "Saved servers were not erased"
+    rm -rf "$library/OnegramCore" "$library/Caches/OnegramTor" "$library/Caches/dev.IllyaGIF.OnegramCore"
+    rm -rf "$library/Caches/Snapshots/dev.IllyaGIF.OnegramCore"
+    rm -f "$library/Preferences/dev.IllyaGIF.OnegramCore.safari.plist"
+    rm -f "$library/Preferences/dev.IllyaGIF.OnegramCore.plist" "$library/Preferences/onegram-core-service.plist"
+    rm -f "$library/Caches/OGPublicServers.plist" "$library/Caches/OGPublicLines.plist"
+    rm -f "$library/Logs/CrashReporter"/OnegramCore_* "$library/Logs/CrashReporter"/onegram-core-*
+    rm -f /Library/Logs/CrashReporter/onegram-core-* /var/run/onegram-core-*
+    rm -rf /var/root/Library/Preferences/onegram-core
+fi
+exit 0

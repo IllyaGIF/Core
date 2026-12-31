@@ -1,0 +1,10 @@
+#!/bin/sh
+if [ "$1" = remove ] || [ "$1" = purge ]; then
+    system=$(uname -r)
+    if [ "${system%%.*}" -ge 17 ]; then
+        uicache -u @PREFIX@/Applications/OnegramCore.app
+    else
+        su mobile -c uicache || uicache
+    fi
+fi
+exit 0

@@ -1,0 +1,29 @@
+Core
+
+Copyright (C) 2026 IllyaGIF
+
+Core is distributed under the GNU General Public License, version 3.
+See LICENSE.
+
+Third-party components keep their own licenses:
+
+Tor 0.4.9.18            third_party/licenses/LICENSE.tor
+OpenSSL 3.5.9           third_party/licenses/LICENSE.openssl
+libevent 2.1.12         third_party/licenses/LICENSE.libevent
+libsodium 1.0.22        third_party/licenses/LICENSE.libsodium
+tgcalls                 third_party/licenses/LICENSE.tgcalls
+json11 (in tgcalls)     third_party/licenses/LICENSE.json11
+KCP                     third_party/licenses/LICENSE.kcp
+quirc                   third_party/quirc/LICENSE
+mlkem-native            engine/LICENSE.mlkem-native
+Monocypher              engine/LICENSE.Monocypher
+flag-icons              resources/Flags/LICENSE.flag-icons
+
+resources/Tor/geoip is the IPFire Location database, CC BY-SA 4.0,
+https://location.ipfire.org/
+
+The modified tgcalls sources are published in
+https://github.com/IllyaGIF/Onegram under thirdparty/TgVoipWebrtcIOS6.
+
+third_party/toolchain contains the ARC and compiler runtime libraries for
+iOS from the Apple and LLVM toolchains.
